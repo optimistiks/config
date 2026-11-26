@@ -1,3 +1,4 @@
+-- File-type icons used by Snacks, lualine, which-key, ...
 return {
   "nvim-mini/mini.icons",
   lazy = true,

@@ -1,3 +1,4 @@
+-- Saves a session per folder on quit; restore it with <leader>qs
 return {
   "folke/persistence.nvim",
   event = "BufReadPre",

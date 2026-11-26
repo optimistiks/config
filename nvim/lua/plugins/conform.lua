@@ -1,3 +1,6 @@
+-- Formatting on save (conform.nvim)
+
+-- prettierd = project Prettier (needs a Prettier config); prettier_global = defaults, only outside JS projects
 local prettier = { "prettierd", "prettier_global" }
 
 return {
@@ -13,6 +16,7 @@ return {
     },
   },
   opts = {
+    -- which formatters run for each filetype
     formatters_by_ft = {
       javascript = prettier,
       javascriptreact = prettier,
@@ -27,6 +31,7 @@ return {
       yaml = prettier,
       lua = { "stylua" },
     },
+    -- when each formatter is allowed to run
     formatters = {
       prettierd = { require_cwd = true }, -- same "only with a project config" rule
       prettier_global = { -- Prettier defaults, only outside JS projects
@@ -34,6 +39,7 @@ return {
         condition = function(_, ctx) return not vim.fs.root(ctx.dirname, "package.json") end, -- do not run in JS projects where Prettier isn't set up
       },
     },
+    -- runs on every :w; <leader>uf turns it off, <leader>ue turns off just the ESLint step
     format_on_save = function(bufnr)
       if vim.g.autoformat == false then return end
       -- ESLint fix-all first (only where the ESLint server is attached), then Prettier

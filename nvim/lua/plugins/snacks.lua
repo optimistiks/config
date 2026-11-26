@@ -1,17 +1,19 @@
+-- Snacks: picker, explorer, lazygit, notifications, dashboard and small UI helpers in one plugin
 return {
   "folke/snacks.nvim",
   priority = 1000,
   lazy = false,
   ---@type snacks.Config
   opts = {
-    dashboard = { enabled = true },
+    dashboard = { enabled = true }, -- start screen when you run nvim without a file
     bigfile = { enabled = true }, -- switches off heavy features for huge files
     quickfile = { enabled = true }, -- shows `nvim file.tsx` before plugins finish loading
     explorer = { enabled = true }, -- replaces netrw: `nvim .` opens the explorer
     indent = { enabled = false }, -- indent guides + current-scope highlight
     input = { enabled = true }, -- nicer vim.ui.input (used by LSP rename etc.)
-    notifier = { enabled = true, timeout = 3000 },
+    notifier = { enabled = true, timeout = 3000 }, -- vim.notify popups, hidden after 3 s (<leader>n = history)
     words = { enabled = true }, -- highlights LSP references of the word under cursor
+    -- fuzzy finder behind every <leader>f / <leader>s key below
     picker = {
       enabled = true,
       sources = {
@@ -22,6 +24,7 @@ return {
           exclude = { "package-lock.json", "pnpm-lock.yaml", "*.lock", "*.min.js", "*.map" },
         },
       },
+      -- <A-k> / <A-j> in the picker: previous / next search from history
       win = {
         input = {
           keys = {
@@ -31,13 +34,13 @@ return {
         },
       },
     },
-    lazygit = {},
+    lazygit = {}, -- floating lazygit (<leader>gg) using your Neovim colours
     scope = { enabled = true },
-    statuscolumn = { enabled = true },
+    statuscolumn = { enabled = true }, -- gutter with numbers + git signs (set in init.lua)
     scroll = { enabled = true }, -- remove if it feels sluggish
     image = { enabled = true }, -- needs Kitty/Ghostty/WezTerm
-    scratch = { enabled = true },
-    zen = { enabled = true },
+    scratch = { enabled = true }, -- throwaway notes buffers, per project (<leader>.)
+    zen = { enabled = true }, -- distraction-free centred view (<leader>z)
   },
   keys = {
     -- Explorer
@@ -107,7 +110,7 @@ return {
       desc = "Resume last picker",
     },
 
-    -- LSP
+    -- LSP (results open in the picker instead of the quickfix list)
     {
       "gd",
       function() Snacks.picker.lsp_definitions() end,
@@ -155,6 +158,7 @@ return {
     },
 
     -- Git
+    -- lazygit; if you switch worktree inside it, Neovim follows to that folder on quit
     {
       "<leader>gg",
       function()

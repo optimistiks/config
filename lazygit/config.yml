@@ -1,5 +1,10 @@
 # ~/.config/lazygit/config.yml
 
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never # default: delta, light/dark automatic
+    - type: extDiff
+      command: difft --color=always --display=inline --background={{colorScheme}} # structural diffs
 gui:
   nerdFontsVersion: "3"
   border: rounded

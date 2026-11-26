@@ -1,3 +1,4 @@
+-- Highlights TODO / FIX / HACK / NOTE comments; jump to them or search them
 return {
   "folke/todo-comments.nvim",
   event = { "BufReadPre", "BufNewFile" },

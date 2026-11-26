@@ -54,6 +54,7 @@ return { -- a plugin file returns a list of plugin specs
 
       vim.api.nvim_create_autocmd("LspAttach", { -- runs each time a server attaches to a buffer
         callback = function(ev)
+          -- K: hover docs, capped in size so long types don't fill the screen
           vim.keymap.set(
             "n",
             "K",
@@ -61,8 +62,21 @@ return { -- a plugin file returns a list of plugin specs
             { buffer = ev.buf, desc = "Hover" }
           ) -- buffer-local, so it replaces Neovim's default K
 
+          -- TypeScript-only shortcuts (features of the vtsls server)
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
           if client and client.name == "vtsls" then
+            -- adds a shortcut to "Add all missing imports" (LSP server feature)
+            vim.keymap.set("n", "<leader>ci", function()
+              local ctx = { only = { "source.addMissingImports.ts" }, diagnostics = {} }
+              vim.lsp.buf.code_action({
+                apply = true,
+                -- lua_ls only knows the standard action names; this one is TypeScript-specific
+                ---@diagnostic disable-next-line: assign-type-mismatch
+                context = ctx,
+              })
+            end, { buffer = ev.buf, desc = "Add missing imports" })
+
+            -- gD: jump to the real source (.js/.ts in node_modules or the monorepo) instead of the .d.ts type file
             vim.keymap.set("n", "gD", function()
               local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
               client:request("workspace/executeCommand", {
@@ -75,7 +89,7 @@ return { -- a plugin file returns a list of plugin specs
                 end
                 vim.lsp.util.show_document(result[1], client.offset_encoding, { focus = true })
               end, ev.buf)
-            end, { buffer = ev.buf, desc = "Go to source definition" }) -- go to source definition instead of d.ts file
+            end, { buffer = ev.buf, desc = "Go to source definition" })
           end
         end,
       })

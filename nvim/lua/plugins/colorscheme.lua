@@ -1,3 +1,4 @@
+-- Lumina Vitrail theme, switching light/dark with the system (like Ghostty)
 return {
   {
     "RazikSF/lumina-themes",
@@ -12,6 +13,7 @@ return {
         end,
       })
 
+      -- load the light or dark variant matching 'background'
       local function apply()
         local name = vim.o.background == "light" and "lumina-vitrail-light" or "lumina-vitrail-dark"
         if vim.g.colors_name ~= name then vim.cmd.colorscheme(name) end
@@ -35,6 +37,7 @@ return {
         end)
       end
 
+      -- check when Neovim gets focus or resumes, plus every 30 s as a fallback
       vim.api.nvim_create_autocmd({ "FocusGained", "VimResume" }, { callback = sync_with_macos })
       vim.uv.new_timer():start(30000, 30000, vim.schedule_wrap(sync_with_macos))
     end,

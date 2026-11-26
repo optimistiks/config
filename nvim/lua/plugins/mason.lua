@@ -1,3 +1,4 @@
+-- Installer for LSP servers, formatters and other tools (:Mason)
 return {
   "mason-org/mason.nvim",
   cmd = "Mason",

@@ -1,3 +1,4 @@
+-- A nicer panel for diagnostics, quickfix, TODOs and the symbols outline
 return {
   "folke/trouble.nvim",
   cmd = "Trouble",

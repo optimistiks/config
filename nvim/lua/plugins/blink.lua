@@ -1,3 +1,4 @@
+-- Autocompletion menu (<C-space> to open, <C-y> to accept)
 return { -- one plugin spec
   "saghen/blink.cmp", -- the completion engine
   version = "1.*", -- stay on v1 releases, which ship a prebuilt Rust matcher

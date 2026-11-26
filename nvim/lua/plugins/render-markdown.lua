@@ -1,3 +1,4 @@
+-- Renders headings, tables, checkboxes and code blocks nicely in markdown buffers
 return {
   "MeanderingProgrammer/render-markdown.nvim",
   ft = { "markdown" },

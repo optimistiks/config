@@ -1,7 +1,9 @@
+-- Git change signs in the gutter + hunk stage/reset/blame keys
 return {
   "lewis6991/gitsigns.nvim",
   event = { "BufReadPre", "BufNewFile" },
   opts = {
+    -- keymaps added only in buffers tracked by git
     on_attach = function(bufnr)
       local gs = require("gitsigns")
       local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc }) end

@@ -8,5 +8,7 @@
 !/atuin/
 !/lazygit/
 
-# Junk inside nvim/
+# Junk inside the whitelisted folders
 .DS_Store
+**/Claude outputs/
+atuin/atuin-receipt.json

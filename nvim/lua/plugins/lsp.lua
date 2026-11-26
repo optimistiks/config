@@ -60,6 +60,23 @@ return { -- a plugin file returns a list of plugin specs
             function() vim.lsp.buf.hover({ max_width = 90, max_height = 25 }) end,
             { buffer = ev.buf, desc = "Hover" }
           ) -- buffer-local, so it replaces Neovim's default K
+
+          local client = vim.lsp.get_client_by_id(ev.data.client_id)
+          if client and client.name == "vtsls" then
+            vim.keymap.set("n", "gD", function()
+              local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+              client:request("workspace/executeCommand", {
+                command = "typescript.goToSourceDefinition",
+                arguments = { params.textDocument.uri, params.position },
+              }, function(err, result)
+                if err or not result or vim.tbl_isempty(result) then
+                  vim.notify("No source definition found", vim.log.levels.WARN)
+                  return
+                end
+                vim.lsp.util.show_document(result[1], client.offset_encoding, { focus = true })
+              end, ev.buf)
+            end, { buffer = ev.buf, desc = "Go to source definition" }) -- go to source definition instead of d.ts file
+          end
         end,
       })
 

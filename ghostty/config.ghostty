@@ -3,4 +3,5 @@ font-family = Liga SFMono Nerd Font
 font-thicken = true
 adjust-cell-width = -5%
 macos-option-as-alt = true
-theme = light:Lumina Cherenkov Light,dark:Lumina Vitrail Dark
+theme = light:Lumina Vitrail Light,dark:Lumina Vitrail Dark
+window-new-tab-position = end

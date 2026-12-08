@@ -17,3 +17,52 @@ gui:
     cherryPickedCommitBgColor: [default]
     unstagedChangesColor: [red]
     defaultFgColor: [default]
+
+customCommands:
+  # Ctrl+D: delete without running git hooks (pre-push hooks run on remote
+  # deletions too), like lazygit's delete menu: pick the option, then confirm.
+  # The confirm text comes from the script: what goes, or what would be lost.
+  #
+  # The script sits next to this file; commands find it with
+  # `lazygit --print-config-dir`, since lazygit runs them from the repo.
+  # runCommand runs without a shell, hence the `sh -c` wrapper there.
+  - key: '<c-d>'
+    context: 'localBranches'
+    description: 'Delete local and remote branch (skip hooks)'
+    prompts:
+      - type: 'menu'
+        title: 'Delete {{.SelectedLocalBranch.Name}}'
+        options:
+          - key: 'b'
+            name: 'Delete local and remote branch'
+            description: 'skips git hooks'
+      - type: 'confirm'
+        title: 'Delete {{.SelectedLocalBranch.Name}}'
+        body: >-
+          {{ runCommand (printf `sh -c 'exec sh "$(lazygit --print-config-dir)/delete-branch-no-verify.sh" "$@"' _ warnings %s`
+          (quote .SelectedLocalBranch.Name)) }}
+    command: >-
+      sh "$(lazygit --print-config-dir)/delete-branch-no-verify.sh" delete
+      {{.SelectedLocalBranch.Name | quote}}
+    loadingText: 'Deleting branch…'
+    output: 'log'
+  - key: '<c-d>'
+    context: 'worktrees'
+    description: 'Delete worktree, local and remote branch (skip hooks)'
+    prompts:
+      - type: 'menu'
+        title: 'Delete worktree {{.SelectedWorktree.Name}}'
+        options:
+          - key: 'b'
+            name: 'Delete worktree, local and remote branch'
+            description: 'skips git hooks'
+      - type: 'confirm'
+        title: 'Delete worktree {{.SelectedWorktree.Name}}'
+        body: >-
+          {{ runCommand (printf `sh -c 'exec sh "$(lazygit --print-config-dir)/delete-branch-no-verify.sh" "$@"' _ warnings %s %s`
+          (quote .SelectedWorktree.Branch) (quote .SelectedWorktree.Path)) }}
+    command: >-
+      sh "$(lazygit --print-config-dir)/delete-branch-no-verify.sh" delete
+      {{.SelectedWorktree.Branch | quote}} {{.SelectedWorktree.Path | quote}}
+    loadingText: 'Deleting worktree and branch…'
+    output: 'log'
